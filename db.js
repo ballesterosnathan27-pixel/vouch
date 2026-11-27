@@ -6,7 +6,8 @@ const config = yaml.load(fs.readFileSync(path.join(__dirname, 'config.yml'), 'ut
 
 async function connectDB() {
     try {
-        await mongoose.connect(config.mongoURI);
+     const mongoURI = process.env.MONGO_URL || config.mongoURI;
+     await mongoose.connect(mongoURI);
         console.log('[INFO] Connected to MongoDB.');
     } catch (error) {
         console.error('[ERROR] Failed to connect to MongoDB:', error.message);
